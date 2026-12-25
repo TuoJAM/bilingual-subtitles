@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>双语字幕</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <img class="logo" src="../icons/icon48.png" alt="">
+    <div class="title">
+      <strong>双语字幕</strong>
+      <span>YouTube · Netflix</span>
+    </div>
+    <label class="switch" title="开 / 关">
+      <input type="checkbox" id="enabled">
+      <span class="knob"></span>
+    </label>
+  </header>
+
+  <section class="status" id="status">
+    <span class="dot"></span>
+    <div class="status-body">
+      <div id="statusText">读取当前页面…</div>
+      <div id="statusSub" class="sub"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>显示</h2>
+    <div class="row">
+      <span class="label">字幕内容</span>
+      <div class="seg" data-key="mode">
+        <button data-v="bilingual">双语</button>
+        <button data-v="original">仅原文</button>
+        <button data-v="translation">仅译文</button>
+      </div>
+    </div>
+
+    <div class="layout-wrap" id="layoutWrap">
+      <span class="label">双语位置</span>
+      <div class="layouts" data-key="layout">
+        <button data-v="split" title="听不懂时抬头看译文">
+          <span class="screen"><i class="bar t top"></i><i class="bar o bottom"></i></span>
+          <span class="cap">译文在顶部<br>原文在底部</span>
+        </button>
+        <button data-v="split-rev">
+          <span class="screen"><i class="bar o top"></i><i class="bar t bottom"></i></span>
+          <span class="cap">原文在顶部<br>译文在底部</span>
+        </button>
+        <button data-v="stack">
+          <span class="screen"><i class="bar o b2"></i><i class="bar t bottom"></i></span>
+          <span class="cap">都在底部<br>原文在上</span>
+        </button>
+        <button data-v="stack-rev">
+          <span class="screen"><i class="bar t b2"></i><i class="bar o bottom"></i></span>
+          <span class="cap">都在底部<br>译文在上</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="label">翻译成</span>
+      <select id="targetLang"></select>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>样式</h2>
+    <div class="row">
+      <span class="label">字号</span>
+      <input type="range" id="fontScale" min="0.6" max="1.8" step="0.05">
+      <span class="val" id="fontScaleVal"></span>
+    </div>
+    <div class="row">
+      <span class="label">译文颜色</span>
+      <div class="swatches" data-key="transColor">
+        <button data-v="#ffd54a" style="--c:#ffd54a" title="黄"></button>
+        <button data-v="#ffffff" style="--c:#ffffff" title="白"></button>
+        <button data-v="#7fdcff" style="--c:#7fdcff" title="浅蓝"></button>
+        <button data-v="#a5f2a0" style="--c:#a5f2a0" title="浅绿"></button>
+        <button data-v="#ffb3c7" style="--c:#ffb3c7" title="粉"></button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="label">黑色底框</span>
+      <label class="switch small">
+        <input type="checkbox" id="background">
+        <span class="knob"></span>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>翻译引擎</h2>
+    <div class="row">
+      <div class="seg wide" data-key="engine">
+        <button data-v="google">Google 免费</button>
+        <button data-v="ai">AI 大模型</button>
+      </div>
+    </div>
+    <div id="aiPanel" class="ai">
+      <div class="row">
+        <span class="label">服务商</span>
+        <select id="aiProvider"></select>
+      </div>
+      <div class="field">
+        <span class="label">API Key</span>
+        <input type="password" id="aiKey" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <span class="label">模型</span>
+        <input type="text" id="aiModel" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <span class="label">接口地址</span>
+        <input type="text" id="aiBaseUrl" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="hint">Key 只保存在本机浏览器里，翻译时直接发给你选的服务商。</p>
+    </div>
+    <div class="test-row">
+      <button id="testBtn" class="btn">保存并测试</button>
+      <span id="testResult" class="test-result"></span>
+    </div>
+  </section>
+
+  <footer class="foot">YouTube 会自动打开字幕；Netflix 请在播放器里先选好原文字幕。</footer>
+
+  <script src="../src/shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "双语字幕 - YouTube / Netflix 视频翻译",
+  "short_name": "双语字幕",
+  "version": "1.0.0",
+  "description": "给 YouTube 和 Netflix 视频加上双语字幕：原文 + 译文，可以都放底部，也可以译文在上、原文在下。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "双语字幕",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.deepseek.com/*",
+    "https://*.nflxvideo.net/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://www.netflix.com/*"],
+      "js": ["src/inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://www.netflix.com/*"],
+      "js": ["src/shared.js", "src/parsers.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
