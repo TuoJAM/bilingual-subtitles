@@ -6,6 +6,10 @@
 
 ## 安装
 
+**推荐：**在 [Chrome 应用商店](https://chromewebstore.google.com/detail/enndohciaogjmlnmdeofpgdolcagjlfk) 点一下安装，然后刷新已经打开的视频页。
+
+从源码安装：
+
 1. 下载代码：`git clone https://github.com/TuoJAM/bilingual-subtitles.git`，或在 GitHub 页面点 Code → Download ZIP 并解压
 2. 打开 `chrome://extensions`
 3. 右上角打开「开发者模式」
